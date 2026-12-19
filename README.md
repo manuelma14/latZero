@@ -16,12 +16,14 @@
 ## Introducción
 
 Este vídeo muestra el robot **latZero** resolviendo el circuito del sigue-líneas. El proyecto combina dos placas con responsabilidades separadas:
-- **Arduino UNO**: se encarga del control en tiempo real con **FreeRTOS**.
+- **Arduino UNO**: se encarga del control en tiempo real con **FreeRTOS** y el controlador **PID**.
 - **ESP32**: conecta el robot a internet y publica el estado por **MQTT** en formato **JSON**.
 
 [![latZero: FollowLine & IoT - YouTube](https://res.cloudinary.com/marcomontalbano/image/upload/v1797717975/video_to_markdown/images/youtube--xh-ZTtBHv_c-c05b58ac6eb4c4700831b2b3070cd403.jpg)](https://www.youtube.com/watch?v=xh-ZTtBHv_c "latZero: FollowLine & IoT - YouTube")
 
-## Componentes
+## Hardware y pines
+
+La base del robot es un Elegoo Smart Car facilitado ya montado en la asignatura.
 
 ### Arduino UNO
 
@@ -41,6 +43,9 @@ El ESP32 hace de puerto entre el robot y la red. No interviene en el control del
 - **Configuración WiFi (eduroam)**: se conecta a la red con autenticación WPA2-Enterprise.
 - **Comunicación serie**: comunica, recibe e interpreta los mensajes del Arduino.
 - **MQTT**: publica en el broker los eventos del robot.
+
+<img width="2688" height="1512" alt="pins" src="https://github.com/user-attachments/assets/26c2d6cd-75a7-4157-a187-b939342336d5" />
+
 
 ## Desarrollo
 
@@ -207,11 +212,93 @@ if (c == '}') {
 }
 ```
 
-## Flujo de ejecución
+### Flujo de ejecución
 
 El flujo de ejecución queda entonces como se ve en el siguiente diagrama. Todo empieza en el **ESP32**, que intenta conectarse al WiFi y reintenta hasta lograrlo. Cuando hay conexión, avisa al **Arduino** con `START` y, a partir de ahí, el robot funciona solo. Enciende los motores y sigue la línea con el control PID. Si la pierde, la busca y la recupera. Cuando detecta un obstáculo frena y da la vuelta por terminada. Por último, envía el tiempo y el porcentaje de línea visible, que el ESP32 publica por MQTT.
 
 <img width="1512" height="2688" alt="flujo" src="https://github.com/user-attachments/assets/8bb63576-086e-4606-a755-f6672d9662b6" />
+
+## Instalación y dependencias
+
+### Entorno
+
+- **Arduino IDE** para programar las dos placas.
+- Placa del robot: **Elegoo Smart Robot Car** con un **Arduino UNO** y un **ESP32-CAM**.
+
+### Librerías
+
+| Placa | Librería | Uso |
+|---|---|---|
+| Arduino UNO | **FastLED** | Controla el LED RGB de la placa de expansión |
+| Arduino UNO | **FreeRTOS** (`Arduino_FreeRTOS`) | Planificación de tareas con prioridades |
+| ESP32 | **Adafruit MQTT Library** | Conexión y publicación en el broker MQTT |
+| ESP32 | Paquete de placas **ESP32** (Espressif) | Soporte del ESP32 en el Arduino IDE |
+
+### Configuración del ESP32 en el Arduino IDE
+
+1. En *Preferencias* añade esta URL en **Additional Board Manager URLs**:
+
+   ```
+   https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
+   ```
+
+2. En **Boards Manager** instala el paquete **ESP32**.
+3. Selecciona la placa **AI Thinker ESP32-CAM**.
+
+### Interruptor S1 de la placa de expansión
+
+El interruptor **S1** debe estar en la posición correcta según lo que hagas:
+
+| Posición | Cuándo |
+|---|---|
+| `UPLOAD` | Para cargar el programa en el **Arduino** |
+| `CAM` | Para que el Arduino y el ESP32 se comuniquen por serie durante la ejecución |
+
+### Servidor MQTT
+
+| Dato | Valor |
+|---|---|
+| Servidor | `193.147.79.117` |
+| Puerto | `21883` |
+| Topic | `/SETR/2026/4/` |
+
+```console
+mosquitto_sub -v -h 193.147.79.117 -p 21883 -t /SETR/2026/4/
+```
+
+### Problemas con el puerto USB (Linux)
+
+Si el ordenador no reconoce el puerto `ttyUSB0` ejecutar los siguientes comandos y reiniciar puede solucionar el problema:
+
+```bash
+sudo systemctl stop brltty-udev.service
+sudo systemctl mask brltty-udev.service
+sudo systemctl stop brltty.service
+sudo systemctl disable brltty.service
+```
+
+## Resultados
+
+### Parámetros finales
+
+| Parámetro | Valor | Descripción |
+|---|---|---|
+| `BASE` | 250 | Velocidad base de los motores (PWM, máximo 255) |
+| `KP` | 0,155 | Ganancia proporcional: corrige según el error actual |
+| `KI` | 0,001 | Ganancia integral: corrige el error acumulado |
+| `KD` | 1,25 | Ganancia derivativa: amortigua los cambios bruscos del error |
+| `FONDO` | 750 | Lectura del suelo blanco. Se resta a cada sensor, y lo que queda por debajo se descarta |
+| `MIN_LINEA` | 30 | Suma mínima de los tres sensores para considerar que se ve la línea |
+
+### Tiempo de vuelta
+
+| Resultado | Valor |
+|---|---|
+| Tiempo de la vuelta completa | **9,5 segundos** |
+
+Con estos valores el robot completa el circuito sin salirse de la línea y a una velocidad cercana a la máxima de los motores. El tiempo queda muy por debajo del límite de 20 segundos que exige la práctica.
+
+[![latZero: FollowLine & IoT - YouTube](https://res.cloudinary.com/marcomontalbano/image/upload/v1797717975/video_to_markdown/images/youtube--xh-ZTtBHv_c-c05b58ac6eb4c4700831b2b3070cd403.jpg)](https://www.youtube.com/watch?v=xh-ZTtBHv_c "latZero: FollowLine & IoT - YouTube")
 
 ## Conclusión
 
