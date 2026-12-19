@@ -8,10 +8,9 @@
 ![Completed](https://img.shields.io/badge/Completed-2E7D32?style=for-the-badge&logo=checkmarx&logoColor=white)
 
 ## Autores
-[![David](https://img.shields.io/badge/davdepab-4B0082?style=for-the-badge&logo=github&logoColor=white)](https://github.com/davdepab)
-[![Manu](https://img.shields.io/badge/manuelma14-556B2F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/manuelma14)
-[![Email David](https://img.shields.io/badge/d.depablo.2025@alumnos.urjc.es-4B0082?style=for-the-badge&logo=gmail&logoColor=white)](mailto:d.depablo.2025@alumnos.urjc.es)
-[![Email Manu](https://img.shields.io/badge/m.martineza.2024@alumnos.urjc.es-556B2F?style=for-the-badge&logo=gmail&logoColor=white)](mailto:m.martineza.2024@alumnos.urjc.es)
+
+- **David de Pablo Corral** — <a href="https://github.com/davdepab"><img src="https://img.shields.io/badge/davdepab-4B0082?style=for-the-badge&logo=github&logoColor=white" align="absmiddle" height="24" alt="David" /></a> <a href="mailto:davdepab@gmail.com"><img src="https://img.shields.io/badge/davdepab@gmail.com-4B0082?style=for-the-badge&logo=gmail&logoColor=white" align="absmiddle" height="24" alt="Email David" /></a>
+- **Manuel Martínez Arranz** — <a href="https://github.com/manuelma14"><img src="https://img.shields.io/badge/manuelma14-556B2F?style=for-the-badge&logo=github&logoColor=white" align="absmiddle" height="24" alt="Manu" /></a> <a href="mailto:manuelma.profesional@gmail.com"><img src="https://img.shields.io/badge/manuelma.profesional@gmail.com-556B2F?style=for-the-badge&logo=gmail&logoColor=white" align="absmiddle" height="24" alt="Email Manu" /></a>
 
 ## Introducción
 
