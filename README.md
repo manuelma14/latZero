@@ -215,7 +215,8 @@ if (c == '}') {
 
 El flujo de ejecución queda entonces como se ve en el siguiente diagrama. Todo empieza en el **ESP32**, que intenta conectarse al WiFi y reintenta hasta lograrlo. Cuando hay conexión, avisa al **Arduino** con `START` y, a partir de ahí, el robot funciona solo. Enciende los motores y sigue la línea con el control PID. Si la pierde, la busca y la recupera. Cuando detecta un obstáculo frena y da la vuelta por terminada. Por último, envía el tiempo y el porcentaje de línea visible, que el ESP32 publica por MQTT.
 
-<img width="1512" height="2688" alt="flujo" src="https://github.com/user-attachments/assets/8bb63576-086e-4606-a755-f6672d9662b6" />
+<img width="2688" height="1512" alt="flujo" src="https://github.com/user-attachments/assets/8ae22325-f5d1-45b1-aa01-5af6ab4f245e" />
+
 
 ## Instalación y dependencias
 
