@@ -290,11 +290,12 @@ sudo systemctl disable brltty.service
 | `FONDO` | 750 | Lectura del suelo blanco. Se resta a cada sensor, y lo que queda por debajo se descarta |
 | `MIN_LINEA` | 30 | Suma mínima de los tres sensores para considerar que se ve la línea |
 
-### Tiempo de vuelta
+### Resultados de la vuelta
 
 | Resultado | Valor |
 |---|---|
 | Tiempo de la vuelta completa | **9,5 segundos** |
+| Línea visible durante la vuelta | **≈ 91 %** |
 
 Con estos valores el robot completa el circuito sin salirse de la línea y a una velocidad cercana a la máxima de los motores. El tiempo queda muy por debajo del límite de 20 segundos que exige la práctica.
 
