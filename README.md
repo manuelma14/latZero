@@ -23,6 +23,10 @@ Este vídeo muestra el robot **latZero** resolviendo el circuito del sigue-líne
 
 [![latZero: FollowLine & IoT - YouTube](https://res.cloudinary.com/marcomontalbano/image/upload/v1797717975/video_to_markdown/images/youtube--xh-ZTtBHv_c-c05b58ac6eb4c4700831b2b3070cd403.jpg)](https://www.youtube.com/watch?v=xh-ZTtBHv_c "latZero: FollowLine & IoT - YouTube")
 
+## Circuito 
+
+![](https://github.com/rocapal/smart-robot-car-mujoco/blob/main/assets/media/previews/mujoco_render_match_real.png)
+
 ## Hardware y pines
 
 La base del robot es un Elegoo Smart Car facilitado ya montado en la asignatura.
@@ -291,7 +295,9 @@ mosquitto_sub -v -h 193.147.79.117 -p 21883 -t /SETR/2026/4/
 
 ## Resultados
 
-### Parámetros finales
+### PID
+
+#### Parámetros finales
 
 | Parámetro | Valor | Descripción |
 |---|---|---|
@@ -302,12 +308,34 @@ mosquitto_sub -v -h 193.147.79.117 -p 21883 -t /SETR/2026/4/
 | `FONDO` | 750 | Lectura del suelo blanco. Se resta a cada sensor, y lo que queda por debajo se descarta |
 | `MIN_LINEA` | 30 | Suma mínima de los tres sensores para considerar que se ve la línea |
 
-### Resultados de la vuelta
+#### Resultados de la vuelta
 
 | Resultado | Valor |
 |---|---|
-| Tiempo de la vuelta completa | **9,5 segundos** |
-| Línea visible durante la vuelta | **≈ 91 %** |
+| Tiempo de la vuelta completa | **10,3 segundos** |
+| Línea visible durante la vuelta | **≈ 90 %** |
+
+### PD
+
+#### Parámetros finales
+
+| Parámetro | Valor | Descripción |
+|---|---|---|
+| `BASE` | 255 | Velocidad base de los motores (PWM, máximo 255) |
+| `KP` | 0,15 | Ganancia proporcional: corrige según el error actual |
+| `KI` | 0,0 | Ganancia integral: corrige el error acumulado |
+| `KD` | 1,5 | Ganancia derivativa: amortigua los cambios bruscos del error |
+| `FONDO` | 700 | Lectura del suelo blanco. Se resta a cada sensor, y lo que queda por debajo se descarta |
+| `MIN_LINEA` | 100 | Suma mínima de los tres sensores para considerar que se ve la línea |
+
+#### Resultados de la vuelta
+
+| Resultado | Valor |
+|---|---|
+| Tiempo de la vuelta completa | **10,06 segundos** |
+| Línea visible durante la vuelta | **≈91,1%** |
+
+
 
 Con estos valores el robot completa el circuito sin salirse de la línea y a una velocidad cercana a la máxima de los motores. El tiempo queda muy por debajo del límite de 20 segundos que exige la práctica.
 
