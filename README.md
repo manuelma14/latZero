@@ -24,6 +24,9 @@ Este vídeo muestra el robot **latZero** resolviendo el circuito del sigue-líne
 
 La base del robot es un Elegoo Smart Car facilitado ya montado en la asignatura.
 
+> [!NOTE]
+> La plataforma se facilitó ya montada en la asignatura. El firmware de control, el PID con FreeRTOS y la telemetría MQTT son de desarrollo propio del equipo.
+
 ### Arduino UNO
 
 El Arduino UNO controla el robot. Sigue la línea, mueve los motores, mide distancias y le cuenta al ESP32 lo que ocurre.
@@ -183,6 +186,9 @@ pub.publish("{\"team_name\": \"latZero\", \"id\": \"4\", \"action\": \"START_LAP
 Serial2.print("START");
 ```
 
+> [!IMPORTANT]
+> Las credenciales de eduroam no se incluyen en el repositorio.
+
 ### MQTT
 
 Se usa la librería Adafruit MQTT, con el broker de la asignatura y un topic propio del equipo.
@@ -247,6 +253,9 @@ El flujo de ejecución queda entonces como se ve en el siguiente diagrama. Todo 
 
 ### Interruptor S1 de la placa de expansión
 
+> [!WARNING]
+> Si el S1 está en la posición incorrecta, el programa no se carga en el Arduino o el ESP32 no recibe nada por serie. Comrpuebalo antes de buscar el fallo en el código.
+
 El interruptor **S1** debe estar en la posición correcta según lo que hagas:
 
 | Posición | Cuándo |
@@ -268,14 +277,14 @@ mosquitto_sub -v -h 193.147.79.117 -p 21883 -t /SETR/2026/4/
 
 ### Problemas con el puerto USB (Linux)
 
-Si el ordenador no reconoce el puerto `ttyUSB0` ejecutar los siguientes comandos y reiniciar puede solucionar el problema:
-
-```bash
-sudo systemctl stop brltty-udev.service
-sudo systemctl mask brltty-udev.service
-sudo systemctl stop brltty.service
-sudo systemctl disable brltty.service
-```
+> [!TIP]
+> Si el ordenador no reconoce el puerto `ttyUSB0` ejecutar los siguientes comandos y reiniciar puede solucionar el problema:
+> ```bash
+> sudo systemctl stop brltty-udev.service
+> sudo systemctl mask brltty-udev.service
+> sudo systemctl stop brltty.service
+> sudo systemctl disable brltty.service
+> ```
 
 ## Resultados
 
