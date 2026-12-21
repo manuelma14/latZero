@@ -5,6 +5,9 @@
 ![FreeRTOS](https://img.shields.io/badge/FreeRTOS-43B02A?style=for-the-badge&logo=clockify&logoColor=white)
 ![MQTT](https://img.shields.io/badge/MQTT-660066?style=for-the-badge&logo=mqtt&logoColor=white)
 ![JSON](https://img.shields.io/badge/JSON-EAB308?style=for-the-badge&logo=json&logoColor=white)
+![Sensors](https://img.shields.io/badge/Sensors-IR%20%7C%20HC--SR04-5C6BC0?style=for-the-badge)
+![Real-Time](https://img.shields.io/badge/System-Real--Time-00695C?style=for-the-badge)
+![PID](https://img.shields.io/badge/Control-PID-6A1B9A?style=for-the-badge)
 ![Completed](https://img.shields.io/badge/Completed-2E7D32?style=for-the-badge&logo=checkmarx&logoColor=white)
 
 ## Autores
